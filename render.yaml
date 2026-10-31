@@ -1,0 +1,15 @@
+services:
+  # Option 1: Python Web Service (auto-detects port)
+  - type: web
+    name: retentix-ai
+    env: python
+    buildCommand: ""
+    startCommand: python3 server.py
+    plan: free
+
+  # Option 2: Static Site (Fast, Free, Never sleeps)
+  # - type: web
+  #   name: retentix-ai-static
+  #   env: static
+  #   buildCommand: ""
+  #   staticPublishPath: .

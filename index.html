@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RETENTIX AI · Customer Retention & Revenue Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app-layout">
+  
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand-header">
+      <div class="brand-logo">
+        <span>RETENTIX</span>
+        
+      </div>
+      <div class="brand-desc">Customer Retention & Revenue Analytics Dashboard (illustrative case-study data)</div>
+      <div class="author-pill">
+        <div class="author-avatar">MB</div>
+        <div style="font-weight: 700; color: #fff;">M Bala Siva Sai</div>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <div class="nav-section-title">Core Operations</div>
+      <button class="nav-item active" onclick="switchTab('overview')">
+        <span class="nav-icon">📊</span> Executive Overview
+      </button>
+
+      <div class="nav-section-title">Supervised Predictive ML</div>
+      <button class="nav-item" onclick="switchTab('pipe-classification')">
+        <span class="nav-icon">🎯</span> Churn Classifier & P&L
+      </button>
+      <button class="nav-item" onclick="switchTab('pipe-regression')">
+        <span class="nav-icon">📈</span> LTV & Spend Forecast
+      </button>
+      <button class="nav-item" onclick="switchTab('pipe-lifecycle')">
+        <span class="nav-icon">⚙️</span> 6-Stage ML Lifecycle
+      </button>
+
+      <div class="nav-section-title">Unsupervised Intelligence</div>
+      <button class="nav-item" onclick="switchTab('pca-engine')">
+        <span class="nav-icon">🧬</span> PCA Feature Decomposition
+      </button>
+      <button class="nav-item" onclick="switchTab('pca-biplot')">
+        <span class="nav-icon">🗺️</span> 2D Store Biplot & Outliers
+      </button>
+
+      <div class="nav-section-title">Decision Support Tools</div>
+      <button class="nav-item" onclick="switchTab('agentic-copilot')">
+        <span class="nav-icon">🤖</span> Decision Copilot & Call Scripts
+      </button>
+
+      <div class="nav-section-title">Production Observability</div>
+      <button class="nav-item" onclick="switchTab('drift-sentinel')">
+        <span class="nav-icon">🛡️</span> Drift Sentinel & Traps
+      </button>
+      <button class="nav-item" onclick="switchTab('executive-report')">
+        <span class="nav-icon">📋</span> Executive Project Report
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div>Project Lead: <strong>M Bala Siva Sai</strong></div>
+      <div style="margin-top: 3px;">Business Problem Framing & Analytics (AI-Assisted Build)</div>
+    </div>
+  </aside>
+
+  <!-- Main Execution Area -->
+  <main class="main-area">
+    
+    <!-- Top Executive Ribbon -->
+    <header class="top-ribbon">
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <span class="lbl">Total Cohort</span>
+          <span class="val">12,000 <span class="tag tag-info">Subscribers</span></span>
+        </div>
+        <div class="kpi-item">
+          <span class="lbl">Monthly Desk Target</span>
+          <span class="val">500 <span class="tag tag-info">Calls</span></span>
+        </div>
+        <div class="kpi-item">
+          <span class="lbl">Base Churn Rate</span>
+          <span class="val">9.2% <span class="tag tag-warn">Silent Leavers</span></span>
+        </div>
+        <div class="kpi-item">
+          <span class="lbl">Model Classification AUC</span>
+          <span class="val" id="topRibbonAuc">0.889 <span class="tag tag-good">Validated</span></span>
+        </div>
+        <div class="kpi-item">
+          <span class="lbl">Net Margin @ Optimal Cut</span>
+          <span class="val" id="topRibbonProfit">₹17,878 <span class="tag tag-good">/1k Subs</span></span>
+        </div>
+      </div>
+      <div class="header-actions" style="display: flex; align-items: center; gap: 14px;">
+        <div class="theme-bar" id="themeBar">
+          <button class="theme-pill active" id="pill-default" onclick="changeAppTheme('default', this)" title="Default Obsidian Slate">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #EF4444, #6366F1);"></span>
+            <span>Obsidian</span>
+          </button>
+          <button class="theme-pill" id="pill-neon-rose" onclick="changeAppTheme('neon-rose', this)" title="Cyber Neon (Jet Black & Neon Rose)">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #007BA7, #FF2D95);"></span>
+            <span>Cyber Neon</span>
+          </button>
+          <button class="theme-pill" id="pill-burgundy-sage" onclick="changeAppTheme('burgundy-sage', this)" title="Vintage Burgundy & Sage">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #590907, #E8D2B5);"></span>
+            <span>Burgundy</span>
+          </button>
+          <button class="theme-pill" id="pill-mocha-lavender" onclick="changeAppTheme('mocha-lavender', this)" title="Mocha Brown & Pale Lavender">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #6F4E37, #E6E0F0);"></span>
+            <span>Mocha Lux</span>
+          </button>
+          <button class="theme-pill" id="pill-aubergine-marigold" onclick="changeAppTheme('aubergine-marigold', this)" title="Deep Aubergine & Marigold">
+            <span class="theme-dot" style="background: linear-gradient(135deg, #3A0F34, #EAAA00);"></span>
+            <span>Aubergine</span>
+          </button>
+        </div>
+        <button class="btn-primary" onclick="window.print()">
+          <span>🖨️</span> Export PDF Report
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Workspace -->
+    <div class="workspace">
+      
+      <!-- ==================================================================== -->
+      <!-- TAB 1: EXECUTIVE OVERVIEW -->
+      <!-- ==================================================================== -->
+      <section class="view-screen active" id="view-overview">
+        <div class="page-header">
+          <div class="page-pretitle">Strategic Command Center</div>
+          <h1 class="page-title">Executive Mission Control & Decision Summary</h1>
+          <p class="page-subtitle">
+            RETENTIX AI transforms raw telecom logs and retail metrics into retention decisions, predictive cash-flow forecasts, and dimensional intelligence.
+          </p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 20px;">
+          <div class="stat-box">
+            <div class="title">Revenue at Risk (churners × annual margin)</div>
+            <div class="number" style="color: var(--crimson);">₹15.4 Lakh</div>
+            <div class="desc">1,102 estimated churners × ₹1,400 annual customer margin.</div>
+          </div>
+          <div class="stat-box">
+            <div class="title">Net Retained Profit (Optimal)</div>
+            <div class="number" style="color: var(--emerald);">₹2.14 Lakh</div>
+            <div class="desc">₹17,878 / 1,000 subscribers on sealed 12,000 customer base.</div>
+          </div>
+          <div class="stat-box">
+            <div class="title">Intervention Efficiency</div>
+            <div class="number" style="color: var(--cyan);">70.1%</div>
+            <div class="desc">Leavers captured at 0.16 cut-off vs 34.1% at generic 0.50.</div>
+          </div>
+          <div class="stat-box">
+            <div class="title">Dimensional Compression</div>
+            <div class="number" style="color: var(--indigo);">8 → 2 Dim</div>
+            <div class="desc">83.7% total variance preserved with zero multicollinearity.</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Card: Business Problem Framing -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>🎯</span> The Core Business Problem</div>
+              <span class="badge badge-red">P&L Optimization</span>
+            </div>
+            <p style="margin-top:0;">
+              Every month, <strong>1 in 11 prepaid subscribers quietly stops recharging</strong>. They do not raise cancellation tickets; they simply stop recharging. Three weeks later, they are active on rival telecom towers.
+            </p>
+            <div class="callout callout-alert">
+              <strong>The Economics of One Call:</strong>
+              <ul style="margin: 6px 0 0; padding-left: 18px;">
+                <li>Annual margin lost per churner: <strong>₹1,400</strong></li>
+                <li>Cost of retention intervention call & promotional pack: <strong>₹90</strong></li>
+                <li>Historical retention offer save-rate: <strong>35% of called leavers stay</strong></li>
+                <li>Net value of saving a churner: <strong>0.35 × ₹1,400 - ₹90 = ₹400 positive margin</strong></li>
+                <li>Breakeven Probability Threshold: <strong>0.184</strong> (any customer with churn probability > 18.4% is profitable to call).</li>
+              </ul>
+            </div>
+            <p style="font-size: 13.5px; color: var(--text-muted);">
+              Standard off-the-shelf classifiers use a default threshold of <strong>0.50</strong>, leaving over 50% of recoverable revenue on the table. RETENTIX AI calibrates the threshold directly against <strong>EBITDA cash-flow impact</strong>.
+            </p>
+          </div>
+
+          <!-- Card: Dual Analytics Architecture -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>⚡</span> Integrated Analytics Architecture</div>
+              <span class="badge badge-blue">Multi-Engine Suite</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="background: var(--bg-subtle); padding: 12px; border-radius: 6px; border: 1px solid var(--border-rule);">
+                <div style="font-weight: 700; color: var(--cyan);">1. Supervised Churn & LTV Predictive Engine</div>
+                <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">
+                  12,000 subscribers, 70/30 stratified split, dual-objective model: Binary classification for churn risk + Gradient Boosted spend regression for 90-day LTV.
+                </div>
+              </div>
+              <div style="background: var(--bg-subtle); padding: 12px; border-radius: 6px; border: 1px solid var(--border-rule);">
+                <div style="font-weight: 700; color: var(--indigo);">2. Unsupervised PCA & Behavioral Decomposition</div>
+                <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">
+                  Eigenvalue decomposition of retail/subscriber performance. Distills 8 correlated columns into orthogonal dimensions: Capacity/Volume vs Basket Affluence.
+                </div>
+              </div>
+              <div style="background: var(--bg-subtle); padding: 12px; border-radius: 6px; border: 1px solid var(--border-rule);">
+                <div style="font-weight: 700; color: var(--emerald);">3. Rule-based Decision Copilot</div>
+                <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">
+                  Keyword-matched Q&A on project topics and template-based retention call scripts built from each customer's attributes.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Launch Action Matrix -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>🚀</span> Quick Interactive Modules</div>
+            <span class="badge badge-amber">Interactive Suite</span>
+          </div>
+          <div class="grid-3">
+            <button class="pipe-step-btn" onclick="switchTab('pipe-classification')">
+              <span class="num">Module 1</span>
+              <div class="name">Churn Classifier & P&L</div>
+              <div class="tagline">Explore threshold tuning and confusion matrix profit impact.</div>
+            </button>
+            <button class="pipe-step-btn" onclick="switchTab('pipe-regression')">
+              <span class="num">Module 2</span>
+              <div class="name">LTV & Spend Regressor</div>
+              <div class="tagline">Analyze GBDT vs Linear Regression and top 1% tail distortion.</div>
+            </button>
+            <button class="pipe-step-btn" onclick="switchTab('agentic-copilot')">
+              <span class="num">Module 3</span>
+              <div class="name">Decision Copilot & Call Scripts</div>
+              <div class="tagline">Ask project questions and generate customer call scripts.</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 2: CHURN CLASSIFIER & P&L OPTIMIZER -->
+      <!-- ==================================================================== -->
+      <section class="view-screen" id="view-pipe-classification">
+        <div class="page-header">
+          <div class="page-pretitle">Supervised Predictive Modeling</div>
+          <h1 class="page-title">Classification Engine: Profit-Calibrated Thresholding</h1>
+          <p class="page-subtitle">
+            A model score is a continuous probability, not a business action. Moving the decision threshold trades off precision against recall and directly impacts net operational profit. (0.184 is the theoretical breakeven; 0.16 is the cut-off that maximised profit on this test set.)
+          </p>
+        </div>
+
+        <!-- Slider & Threshold Controls -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>🎚️</span> Decision Threshold Controller</div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 13.5px; color: var(--text-muted);">Current Threshold:</span>
+              <span style="font-size: 20px; font-weight: 700; color: var(--cyan); font-variant-numeric: tabular-nums;" id="currentThrDisplay">0.16</span>
+            </div>
+          </div>
+          <input type="range" id="thrSlider" min="2" max="90" value="16" step="1" oninput="handleThresholdChange(this.value)">
+          <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); margin-top: 4px;">
+            <span>0.02 (Aggressive: Call Almost Everyone)</span>
+            <span>0.16 (Profit Maximizer)</span>
+            <span>0.18 (Breakeven)</span>
+            <span>0.50 (Default Classifier)</span>
+            <span>0.90 (Conservative: Rare Calls)</span>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+            <button onclick="setThresholdVal(16)" class="btn-primary">Set to Maximum Profit Line (0.16)</button>
+            <button onclick="setThresholdVal(18)">Set to Breakeven Cut-off (0.18)</button>
+            <button onclick="setThresholdVal(50)">Set to Standard Default (0.50)</button>
+          </div>
+        </div>
+
+        <div class="grid-side">
+          <!-- Left: Confusion Matrix -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>🔢</span> Confusion Matrix</div>
+              <span class="badge badge-blue">3,600 Test Subscribers</span>
+            </div>
+            <div class="cm-container" style="margin: 10px auto;">
+              <div class="cm-header"></div>
+              <div class="cm-header">Predict Leave</div>
+              <div class="cm-header">Predict Stay</div>
+              
+              <div class="cm-row-header">Actually Left</div>
+              <div class="cm-cell cm-tp">
+                <div class="cm-val" id="cmTP">232</div>
+                <div class="cm-label">True Positives</div>
+              </div>
+              <div class="cm-cell cm-fn">
+                <div class="cm-val" id="cmFN">99</div>
+                <div class="cm-label">False Negatives (Lost)</div>
+              </div>
+
+              <div class="cm-row-header">Actually Stayed</div>
+              <div class="cm-cell cm-fp">
+                <div class="cm-val" id="cmFP">316</div>
+                <div class="cm-label">False Positives (Wasted)</div>
+              </div>
+              <div class="cm-cell cm-tn">
+                <div class="cm-val" id="cmTN">2,953</div>
+                <div class="cm-label">True Negatives</div>
+              </div>
+            </div>
+
+            <div class="callout callout-alert" id="cmInsight" style="margin-top: 16px;">
+              <!-- Dynamic insight populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Metrics & P&L Impact -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>💰</span> P&L & Statistical Trade-Off</div>
+              <span class="badge badge-green">Financial Impact</span>
+            </div>
+            
+            <div class="grid-2" style="margin-bottom: 14px;">
+              <div class="stat-box">
+                <div class="title">Net Profit / 1,000 Subs</div>
+                <div class="number" id="pnlProfit" style="color: var(--emerald);">₹17,878</div>
+                <div class="desc">Net savings after paying ₹90 call & offer costs.</div>
+              </div>
+              <div class="stat-box">
+                <div class="title">Calls / 1,000 Subs</div>
+                <div class="number" id="pnlCalls">152</div>
+                <div class="desc">Desk capacity required per 1,000 subscribers.</div>
+              </div>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 14px;">
+              <div class="stat-box">
+                <div class="title">Accuracy</div>
+                <div class="number" id="statAcc">88.5%</div>
+                <div class="desc">Baseline doing nothing = 90.8%</div>
+              </div>
+              <div class="stat-box">
+                <div class="title">Precision</div>
+                <div class="number" id="statPrec">42.3%</div>
+                <div class="desc">Share of called who were leavers</div>
+              </div>
+              <div class="stat-box">
+                <div class="title">Recall</div>
+                <div class="number" id="statRec">70.1%</div>
+                <div class="desc">Share of all leavers contacted</div>
+              </div>
+            </div>
+
+            <div class="callout callout-warn">
+              <strong>The Rare-Class Accuracy Paradox:</strong>
+              At 0.50 cut-off, model accuracy is <strong>92.6%</strong>, but profit is only <strong>₹11,331</strong>. At 0.16 cut-off, accuracy drops to <strong>88.5%</strong>, but profit skyrockets by <strong>+57.8% to ₹17,878</strong>!
+              Never evaluate business models on raw accuracy when positive outcomes are rare.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 3: REVENUE & LTV FORECASTING (REGRESSION) -->
+      <!-- ==================================================================== -->
+      <section class="view-screen" id="view-pipe-regression">
+        <div class="page-header">
+          <div class="page-pretitle">Supervised Continuous Modeling</div>
+          <h1 class="page-title">Regression Engine: 90-Day Subscriber Spend & LTV</h1>
+          <p class="page-subtitle">
+            While classification identifies <em>who is at risk</em>, regression predicts <em>how much revenue is at stake</em> over the next 90 days. Same pipeline, completely different objective and error mechanics.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>📊</span> Model Selector & Outlier Filtering</div>
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+              <button class="btn-indigo" id="btnRegGB" onclick="selectRegModel('gbm')">Gradient Boosted Trees (GBDT)</button>
+              <button id="btnRegLin" onclick="selectRegModel('lin')">Multiple Linear Regression</button>
+              <button id="btnRegRule" onclick="selectRegModel('rule')">Heuristic Desk Rule</button>
+              <button id="btnRegMean" onclick="selectRegModel('mean')">Baseline Mean Predictor</button>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border-rule);">
+            <label class="switch-label">
+              <input type="checkbox" id="trimOutliers" onchange="toggleRegTrim(this.checked)">
+              <strong>Truncate Top 1% Extreme Spenders (Spend > ₹3,864)</strong>
+            </label>
+            <span style="font-size: 12px; color: var(--text-dim);">Evaluated on 3,600 held-out test cohort subscribers</span>
+          </div>
+        </div>
+
+        <div class="grid-side">
+          <!-- Left: Scatter plot -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>📈</span> Predicted vs Actual 90-Day Spend</div>
+              <span class="badge badge-blue" id="regModelBadge">Gradient Boosting</span>
+            </div>
+            <div id="regScatterPlotContainer" style="width: 100%; min-height: 310px;"></div>
+            <div style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 4px;">
+              Crimson line indicates perfect forecast ($y = \hat{y}$). Dots below line are subscribers underestimated.
+            </div>
+          </div>
+
+          <!-- Right: Error Metrics Comparison Table -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>📐</span> Regression Diagnostics</div>
+              <span class="badge badge-amber">Error Deconstruction</span>
+            </div>
+            
+            <table class="data-table" style="margin-bottom: 12px;">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th class="num">Score</th>
+                  <th>Business Interpretation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>MAE</strong></td>
+                  <td class="num" id="metricMAE" style="font-weight: 700; color: #fff;">₹289</td>
+                  <td style="color: var(--text-muted);">Typical rupee error per subscriber</td>
+                </tr>
+                <tr>
+                  <td><strong>RMSE</strong></td>
+                  <td class="num" id="metricRMSE" style="font-weight: 700; color: #fff;">₹653</td>
+                  <td style="color: var(--text-muted);">Quadratic penalty: heavy on extreme misses</td>
+                </tr>
+                <tr>
+                  <td><strong>MAPE</strong></td>
+                  <td class="num" id="metricMAPE" style="font-weight: 700; color: #fff;">27.1%</td>
+                  <td style="color: var(--text-muted);">Computed on subscribers with spend ≥ ₹300</td>
+                </tr>
+                <tr>
+                  <td><strong>R-Squared ($R^2$)</strong></td>
+                  <td class="num" id="metricR2" style="font-weight: 700; color: #fff;">0.513</td>
+                  <td style="color: var(--text-muted);">Proportion of spend variance explained</td>
+                </tr>
+                <tr>
+                  <td><strong>Mean Bias</strong></td>
+                  <td class="num" id="metricBias" style="font-weight: 700; color: #fff;">+₹1</td>
+                  <td style="color: var(--text-muted);">Aggregate portfolio over/under forecast</td>
+                </tr>
+                <tr>
+                  <td><strong>Accuracy Within ₹100</strong></td>
+                  <td class="num" id="metricW100" style="font-weight: 700; color: #fff;">35.4%</td>
+                  <td style="color: var(--text-muted);">Share of subscribers called within ₹100</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout-warn" id="regTrapCallout">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 4: 6-STAGE ML LIFECYCLE & DATA HYGIENE -->
+      <!-- ==================================================================== -->
+      <section class="view-screen" id="view-pipe-lifecycle">
+        <div class="page-header">
+          <div class="page-pretitle">Production Engineering Discipline</div>
+          <h1 class="page-title">The 6-Stage End-to-End ML Pipeline</h1>
+          <p class="page-subtitle">
+            Most machine learning projects fail before modeling starts. Tap each lifecycle stage to inspect architectural decisions, data hygiene, and failure shields.
+          </p>
+        </div>
+
+        <!-- Stepper Buttons -->
+        <div class="pipeline-stepper" id="pipelineNav">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="card" id="pipelineStageDetail">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Interactive Data Cleaning Simulator -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>🧹</span> Interactive Data Hygiene Simulator: 6 Raw Feed Defects</div>
+            <span class="badge badge-red">Interactive Fixer</span>
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 0;">
+            Below is an extract of 10 incoming subscriber rows. Six cells contain fatal production flaws. Click the repair actions below to resolve them.
+          </p>
+          <div class="scroll-wrap">
+            <table class="data-table" id="cleaningTable"></table>
+          </div>
+          <div style="display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap;" id="cleaningBtnGroup"></div>
+          <div class="callout callout-warn" id="cleaningInsightBox"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 5: PCA FEATURE DECOMPOSITION -->
+      <!-- ==================================================================== -->
+      <section class="view-screen" id="view-pca-engine">
+        <div class="page-header">
+          <div class="page-pretitle">Unsupervised Dimensionality Reduction</div>
+          <h1 class="page-title">Principal Component Analysis: Compressing 8 Columns to 2</h1>
+          <p class="page-subtitle">
+            When multiple metrics measure the same underlying phenomenon wearing different hats, PCA builds synthetic orthogonal recipes that remove multicollinearity without sacrificing variance.
+          </p>
+        </div>
+
+        <div class="grid-side">
+          <!-- Left: Rotating projection line -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>📐</span> Variance Maximizer (2D Projection)</div>
+            </div>
+            
+            <div style="margin-bottom: 12px;">
+              <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 4px;">Select Variable Pair:</label>
+              <select id="pcaPairSelect" onchange="changePcaPair(this.value)" style="width: 100%;"></select>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px;">
+                <span>Rotation Angle:</span>
+                <span id="pcaAngleVal" style="color: var(--cyan); font-weight: 700;">20°</span>
+              </div>
+              <input type="range" id="pcaAngleSlider" min="0" max="179" value="20" oninput="handlePcaAngle(this.value)">
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+              <button onclick="findBestPcaLine()" class="btn-primary btn-sm">Find Best Line (PC1)</button>
+              <button onclick="findWorstPcaLine()" class="btn-sm">Show Worst Line (PC2)</button>
+            </div>
+
+            <label class="switch-label" style="margin-bottom: 14px;">
+              <input type="checkbox" id="showPcaDropLines" checked onchange="renderPcaRotation()"> Draw Perpendicular Drop Lines
+            </label>
+
+            <div class="stat-box" style="margin-top: 10px;">
+              <div class="title">Spread (Variance) Kept on Line</div>
+              <div class="number" id="pcaKeptShare" style="color: var(--emerald);">0%</div>
+              <div class="desc" id="pcaKeptNote">Evaluating projected spread...</div>
+            </div>
+          </div>
+
+          <!-- Right: Rotation Scatter Plot -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>🎯</span> Dynamic Cloud Projection</div>
+              <span class="badge badge-blue">Orthogonal Rotation</span>
+            </div>
+            <div id="pcaRotationPlot" style="width: 100%; min-height: 380px;"></div>
+            <div class="callout callout-warn" id="pcaPairNote"></div>
+          </div>
+        </div>
+
+        <!-- Component Recipes -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>🧪</span> Component 1 Recipe: Store Capacity & Volume</div>
+              <span class="badge badge-green">51.2% Variance</span>
+            </div>
+            <div id="pcaLoadingsBar1"></div>
+            <div class="callout callout-info" style="margin-top: 14px;">
+              <strong>Interpretation:</strong> Floor area, staff on roll, daily footfall, and bills per day all load positively and equally (~0.48). PC1 represents <strong>Store Size & Operational Scale</strong>.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>💎</span> Component 2 Recipe: Catchment Affluence</div>
+              <span class="badge badge-amber">32.5% Variance</span>
+            </div>
+            <div id="pcaLoadingsBar2"></div>
+            <div class="callout callout-info" style="margin-top: 14px;">
+              <strong>Interpretation:</strong> Store size has vanished. Average bill, items per bill, and loyalty load positive, while returns load negative. PC2 measures <strong>Affluence & Basket Quality</strong>, orthogonal to scale.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 6: 2D RETAIL BIPLOT & ANOMALY DETECTOR -->
+      <!-- ==================================================================== -->
+      <section class="view-screen" id="view-pca-biplot">
+        <div class="page-header">
+          <div class="page-pretitle">Spatial Dimensionality Intelligence</div>
+          <h1 class="page-title">2D Biplot Mapping & Strategic Outlier Detection</h1>
+          <p class="page-subtitle">
+            All 60 stores projected onto the PC1 (Scale) vs PC2 (Affluence) plane. Nobody told PCA what a store format is, yet formats separate spontaneously.
+          </p>
+        </div>
+
+        <div class="grid-side">
+          <!-- Controls -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>⚙️</span> Biplot Controls</div>
+            </div>
+            <label class="switch-label" style="margin-bottom: 12px;">
+              <input type="checkbox" id="biplotShowArrows" checked onchange="renderBiplot()"> Show Metric Vector Arrows
+            </label>
+            <label class="switch-label" style="margin-bottom: 16px;">
+              <input type="checkbox" id="biplotShowLabels" onchange="renderBiplot()"> Label Every Store ID
+            </label>
+
+            <div style="margin-bottom: 16px;">
+              <div style="font-size: 11.5px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px;">Store Format Legend:</div>
+              <div id="biplotFormatLegend" style="display: flex; flex-direction: column; gap: 6px;"></div>
+            </div>
+
+            <div class="callout callout-alert">
+              <strong>Strategic Anomaly Spotlight (Store S29):</strong>
+              Find the blue dot sitting deep in flagship territory (far right). Store S29 is classified as a neighbourhood format but operates with flagship footprint (2,180 sq ft, ₹505 avg bill).
+              <em>PCA doesn't diagnose the problem — it tells management exactly where to point the spotlight.</em>
+            </div>
+
+            <div class="stat-box" style="margin-top: 14px;">
+              <div class="title">Scree Variance Cumulative</div>
+              <div class="number" style="color: var(--cyan);">83.7%</div>
+              <div class="desc">PC1 (51.2%) + PC2 (32.5%) preserves over 4/5 of all information.</div>
+            </div>
+          </div>
+
+          <!-- Biplot Visualization -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>🗺️</span> PC1 (Scale) vs PC2 (Affluence) Biplot</div>
+              <span class="badge badge-green">60 Stores Mapped</span>
+            </div>
+            <div id="pcaBiplotContainer" style="width: 100%; min-height: 440px;"></div>
+          </div>
+        </div>
+
+        <!-- Scree Rebuilder -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span>🔧</span> Store Reconstruction Error Simulator</div>
+            <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+              <label style="font-size: 12.5px; color: var(--text-muted);">
+                Select Store:
+                <select id="rebuildStoreSelect" onchange="renderScreeRebuild()"></select>
+              </label>
+              <label style="font-size: 12.5px; color: var(--text-muted);">
+                Components Kept ($k$):
+                <input type="range" id="rebuildKSlider" min="1" max="8" value="2" style="width: 100px; vertical-align: middle;" oninput="renderScreeRebuild()">
+                <strong id="rebuildKVal" style="color: var(--cyan);">2</strong>
+              </label>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div id="screeBarContainer" style="min-height: 240px;"></div>
+            </div>
+            <div class="scroll-wrap">
+              <table class="data-table" id="screeRebuildTable"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 7: AGENTIC AI DECISION COPILOT & SCRIPT SYNTHESIZER -->
+      <!-- ==================================================================== -->
+      <section class="view-screen" id="view-agentic-copilot">
+        <div class="page-header">
+          <div class="page-pretitle">Decision Support Tools</div>
+          <h1 class="page-title">Decision Copilot & Call Script Generator</h1>
+          <p class="page-subtitle">
+            A rule-based assistant: keyword-matched answers to project questions, plus template-based retention call scripts for each at-risk subscriber.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left: Autonomous Retention Queue & GenAI Script Synthesizer -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>🤖</span> Retention Call Queue</div>
+              <span class="badge badge-green">Rule-based</span>
+            </div>
+            
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;">
+              The queue shows subscribers where expected margin is positive: $E[\text{Margin}] = P(\text{churn}) \times 0.35 \times ₹1400 - ₹90 > 0$.
+            </p>
+
+            <div style="margin-bottom: 14px;">
+              <label style="font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 4px;">Select At-Risk Subscriber:</label>
+              <select id="agentCustomerSelect" onchange="handleCustomerSelect(this.value)" style="width: 100%;"></select>
+            </div>
+
+            <!-- Customer Diagnostic Snapshot -->
+            <div id="customerProfileCard" style="background: var(--bg-subtle); padding: 14px; border-radius: 6px; border: 1px solid var(--border-rule); margin-bottom: 14px;">
+              <!-- Dynamic profile -->
+            </div>
+
+            <!-- GenAI Script Generator Card -->
+            <div style="background: var(--bg-card-hover); border: 1px solid var(--indigo); border-radius: 6px; padding: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-weight: 700; color: #fff; font-size: 13.5px;">✨ Call Script (template-based)</span>
+                <button class="btn-indigo btn-sm" onclick="copyGenAiScript()">Copy Pitch</button>
+              </div>
+              <div id="genAiScriptBox" style="font-size: 13px; line-height: 1.5; color: #E2E8F0; font-family: var(--font-sans); white-space: pre-wrap;">
+                Generating personalized retention intervention script...
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Agentic Decision Copilot (Chat) -->
+          <div class="copilot-container">
+            <div class="copilot-header">
+              <div style="font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px;">
+                <span>🧠</span> RETENTIX Strategic Decision Copilot
+              </div>
+              <div class="agent-status-badge">
+                <span class="agent-status-dot"></span> Q&A Assistant
+              </div>
+            </div>
+
+            <div class="chat-history" id="chatHistory">
+              <div class="chat-msg">
+                <div class="chat-avatar">AI</div>
+                <div class="chat-bubble">
+                  Hello! I am your <strong>Retention & ML Decision Copilot</strong> architected by <strong>M Bala Siva Sai</strong>. 
+                  Ask me about threshold economics, data leakage risks, PCA eigenvalues, or how our P&L model works. Click any query below or type your question.
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-prompt-chips">
+              <div class="chip" onclick="askCopilot('Why is 0.16 the profit-maximizing threshold instead of 0.50?')">Why 0.16 threshold?</div>
+              <div class="chip" onclick="askCopilot('Explain the data leakage trap with the retention_call_made column.')">Data leakage trap?</div>
+              <div class="chip" onclick="askCopilot('Why does GBDT have better MAE but worse RMSE than Linear Regression?')">GBDT vs Linear Regression</div>
+              <div class="chip" onclick="askCopilot('How does PCA prevent multicollinearity in clustering?')">PCA multicollinearity</div>
+              <div class="chip" onclick="askCopilot('What happened in Month 3 drift when AUC stayed 0.904?')">Month 3 AUC trap</div>
+            </div>
+
+            <div class="chat-input-bar">
+              <input type="text" id="chatInput" placeholder="Ask the Agentic Decision Copilot a question..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+              <button class="btn-indigo" onclick="sendChatMessage()">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 8: OBSERVABILITY & DRIFT SENTINEL -->
+      <!-- ==================================================================== -->
+      <section class="view-screen" id="view-drift-sentinel">
+        <div class="page-header">
+          <div class="page-pretitle">MLOps & Production Observability</div>
+          <h1 class="page-title">Production Drift Sentinel & The Silent Failure Traps</h1>
+          <p class="page-subtitle">
+            Deploying a model is not the end of a project; it is where the model meets a changing world. Inspect what happened to Tarang Telecom in Month 3 after network upgrades and tariff shifts.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Month 0 vs Month 3 Shock -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>⚠️</span> The Silent Drift Shock: Month 0 vs Month 3</div>
+              <span class="badge badge-red">Production Alert</span>
+            </div>
+            
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-top: 0;">
+              Three months after shipping, two things occurred outside the model:
+              1) A 4G/5G tower upgrade cut dropped calls sharply. 
+              2) A competitor launched a budget pack, causing subscribers to delay recharge without churning.
+            </p>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Metric Layer</th>
+                  <th class="num">Month 0 (Test Set)</th>
+                  <th class="num">Month 3 (Live Traffic)</th>
+                  <th class="num">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cohort Churn Rate</td>
+                  <td class="num">9.2%</td>
+                  <td class="num">7.4%</td>
+                  <td class="num"><span class="badge badge-blue">Shifted</span></td>
+                </tr>
+                <tr>
+                  <td>Alert Rate (Share Called)</td>
+                  <td class="num">15.2%</td>
+                  <td class="num">12.2%</td>
+                  <td class="num"><span class="badge badge-amber">-20% Calls</span></td>
+                </tr>
+                <tr>
+                  <td>Precision</td>
+                  <td class="num">42.3%</td>
+                  <td class="num">39.6%</td>
+                  <td class="num"><span class="badge badge-amber">-2.7 pts</span></td>
+                </tr>
+                <tr>
+                  <td>Recall</td>
+                  <td class="num">70.1%</td>
+                  <td class="num">65.4%</td>
+                  <td class="num"><span class="badge badge-red">-4.7 pts</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Net Profit / 1k Subs</strong></td>
+                  <td class="num" style="color: var(--emerald); font-weight: 700;">₹17,878</td>
+                  <td class="num" style="color: var(--crimson); font-weight: 700;">₹12,685</td>
+                  <td class="num"><span class="badge badge-red">-29% P&L Drop</span></td>
+                </tr>
+                <tr style="background: rgba(16, 185, 129, 0.08);">
+                  <td><strong>Model Ranking AUC</strong></td>
+                  <td class="num" style="font-weight: 700; color: #fff;">0.889</td>
+                  <td class="num" style="font-weight: 700; color: var(--emerald);">0.904</td>
+                  <td class="num"><span class="badge badge-green">GREEN (Prong Trap!)</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="callout callout-alert" style="margin-top: 14px;">
+              <strong>The AUC Dashboard Trap:</strong>
+              An engineer monitoring only AUC would report green (AUC rose from 0.889 to 0.904!).
+              Yet <strong>actual rupee earnings dropped by 29%</strong> because the 0.16 threshold was frozen while the underlying probability distribution shifted left.
+            </div>
+          </div>
+
+          <!-- The Six Failure Modes -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span>🛡️</span> Six Production Failure Modes & Shields</div>
+              <span class="badge badge-blue">Architectural Shields</span>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+              <div style="border-left: 3px solid var(--crimson); padding-left: 10px;">
+                <strong style="color: #fff;">1. Data Leakage (Target Snooping):</strong>
+                Leaving <code>retention_call_made</code> in training causes AUC to jump to <strong>0.975</strong>. It's a field populated only <em>after</em> the billing cycle closes.
+              </div>
+              <div style="border-left: 3px solid var(--amber); padding-left: 10px;">
+                <strong style="color: #fff;">2. Survivorship & Cleaning Bias:</strong>
+                Dropping rows with missing ARPU discards 129 churners (16.7% of training-set churners), artificially deflating churn rate from 9.2% to 8.2%.
+              </div>
+              <div style="border-left: 3px solid var(--indigo); padding-left: 10px;">
+                <strong style="color: #fff;">3. Test Set Contamination:</strong>
+                Scaling or imputing before train/test splitting tells the training model the test mean. Always encapsulate transforms inside pipeline objects.
+              </div>
+              <div style="border-left: 3px solid var(--cyan); padding-left: 10px;">
+                <strong style="color: #fff;">4. Unscaled Metric Distance Distortion:</strong>
+                KNN models on raw units yield 0.720 AUC; scaling elevates AUC to 0.844 by neutralizing unit dominance.
+              </div>
+              <div style="border-left: 3px solid var(--emerald); padding-left: 10px;">
+                <strong style="color: #fff;">5. Static Threshold Decay:</strong>
+                When market dynamics move, static thresholds bleed revenue. RETENTIX AI triggers automated threshold re-optimization.
+              </div>
+              <div style="border-left: 3px solid var(--purple); padding-left: 10px;">
+                <strong style="color: #fff;">6. Metric Single-Number Fallacy:</strong>
+                Portfolio spend forecast bias is ₹1, yet the typical individual error is ₹289 (RMSE ₹653). Always look beyond a single aggregate number.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================== -->
+      <!-- TAB 9: EXECUTIVE PROJECT REPORT -->
+      <!-- ==================================================================== -->
+      <section class="view-screen" id="view-executive-report">
+        <div class="page-header">
+          <div class="page-pretitle">Portfolio Project Documentation</div>
+          <h1 class="page-title">Executive Project Report: RETENTIX AI</h1>
+          <p class="page-subtitle">
+            Comprehensive business analytics, machine learning, and agentic AI project specification for technical recruiters, faculty evaluations, and corporate leadership.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="border-bottom: 2px solid var(--border-rule); padding-bottom: 14px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;">
+            <div>
+              <h2 style="margin: 0; font-size: 22px; color: #fff;">Project Title: RETENTIX AI</h2>
+              <div style="font-size: 13.5px; color: var(--text-muted); margin-top: 4px;">
+                Customer Churn Prediction, LTV Forecasting & Retail Store Analytics
+              </div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-weight: 700; color: #fff;">Project Lead: M Bala Siva Sai</div>
+              <div style="font-size: 12px; color: var(--cyan);">Business Analytics (AI-assisted build)</div>
+            </div>
+          </div>
+
+          <div style="line-height: 1.65; color: var(--text-main); font-size: 14px;">
+            <h3 style="color: var(--cyan); margin: 18px 0 6px;">1. Executive Summary & Business Objective</h3>
+            <p>
+              Prepaid telecommunications and retail store operations suffer from silent attrition and high-dimensional reporting paralysis. 
+              In this illustrative case study (Tarang Telecom, a fictional operator with 12,000 subscribers), 9.2% of users churn without prior complaint tickets, representing an annual margin exposure of <strong>₹15.4 Lakh</strong>. 
+              Concurrently, retail store operations (60 stores of a fictional retail chain, Suraj Mart) measure 8 correlated operational KPIs, making tactical capital allocation difficult.
+            </p>
+            <p>
+              <strong>RETENTIX AI</strong> was architected by <strong>M Bala Siva Sai</strong> as an AI-assisted analytics project combining supervised modeling (classification + regression), unsupervised PCA, and a rule-based decision copilot for project Q&A and call scripts. The business framing, metrics and interpretation are mine; the code was built with AI tools from my prompts and data. Limitations: the data is illustrative, the 35% save rate is an assumption, and in this sample leavers' next-90-day spend looks like stayers' (real data would differ).
+            </p>
+
+            <h3 style="color: var(--cyan); margin: 18px 0 6px;">2. Key Technical Innovations & Methodologies</h3>
+            <ul>
+              <li><strong>P&L-Driven Threshold Optimization:</strong> Rather than defaulting to an arbitrary 0.50 threshold, the system computes the exact economic inflection point ($t = 0.16$), delivering <strong>₹17,878 in net margin per 1,000 subscribers</strong> (a +58% improvement over the standard threshold).</li>
+              <li><strong>Dual-Model LTV Engine:</strong> Combines Logistic Regression for discrete churn likelihood with Gradient Boosted Trees for 90-day recharge spend forecasting, isolating the impact of extreme spenders (top 1%) on RMSE vs MAE.</li>
+              <li><strong>Mathematical Jacobi PCA Implementation:</strong> Implemented a native Jacobi cyclic eigensolver in JavaScript, decomposing covariance matrices to extract Store Scale (PC1: 51.2% variance) and Catchment Affluence (PC2: 32.5% variance), successfully flagging structural retail anomalies (Store S29). In plain English: it repeatedly rotates pairs of correlated metrics until their overlap is zero, leaving independent axes (Store Scale and Affluence).</li>
+              <li><strong>Production Observability Sentinel:</strong> Uncovered the "AUC Green Trap" where Month 3 distribution shift maintained high ranking performance (0.904 AUC) while operational profit dropped 29%, providing automated threshold recalibration.</li>
+              <li><strong>Rule-based Decision Copilot:</strong> Keyword-matched Q&amp;A on project topics and template-based retention call scripts driven by customer attributes (no live LLM).</li>
+            </ul>
+
+            <h3 style="color: var(--cyan); margin: 18px 0 6px;">3. Quantitative Results & Business Impact</h3>
+            <table class="data-table" style="max-width: 650px; margin: 12px 0 16px;">
+              <thead>
+                <tr>
+                  <th>Performance Dimension</th>
+                  <th class="num">Metric</th>
+                  <th>Operational Consequence</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Classification AUC</strong></td>
+                  <td class="num">0.889</td>
+                  <td>Reliable customer ranking on held-out test cohort</td>
+                </tr>
+                <tr>
+                  <td><strong>Optimal Churn Recall</strong></td>
+                  <td class="num">70.1%</td>
+                  <td>Captures 232 out of 331 true leavers (vs 34.1% at 0.50)</td>
+                </tr>
+                <tr>
+                  <td><strong>Net Profit Generation</strong></td>
+                  <td class="num">₹17,878 / 1k</td>
+                  <td>Net positive EBITDA after deducting ₹90 call & offer costs</td>
+                </tr>
+                <tr>
+                  <td><strong>Dimensional Reduction</strong></td>
+                  <td class="num">83.7%</td>
+                  <td>Retains over 4/5 of raw information across 2 orthogonal axes</td>
+                </tr>
+                <tr>
+                  <td><strong>Leakage Prevention</strong></td>
+                  <td class="num">Leakage checked</td>
+                  <td>Removed post-outcome field (would give a false 0.975 AUC)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="color: var(--cyan); margin: 18px 0 6px;">4. Resume Summary Bullet Points</h3>
+            <div style="background: var(--bg-subtle); padding: 14px; border-radius: 6px; border: 1px solid var(--border-rule);">
+              <ul style="margin: 0; padding-left: 20px;">
+<li><strong>Business problem &amp; model:</strong> Framed a prepaid-telecom retention problem for a 12,000-subscriber case study; built a churn classifier (AUC 0.889) and a 90-day spend regression. Checked for data leakage (a post-outcome field inflated AUC to 0.975) and survivorship bias (dropping missing records would have removed 129 churners).</li>
+<li><strong>Profit decision:</strong> Derived the breakeven call threshold (0.184) from the retention economics (₹90 call cost, 35% save rate, ₹1,400 margin) and tuned the cut-off from 0.50 to 0.16, raising churner recall from 34% to 70% and net margin by 58% (₹11,331 to ₹17,878 per 1,000 subscribers).</li>
+<li><strong>Monitoring:</strong> Analysed post-deployment drift: profit fell 29% while AUC rose (0.889 to 0.904), showing AUC alone is a misleading monitoring metric; recommended periodic threshold recalibration.</li>
+<li><strong>Dashboard &amp; AI use:</strong> Directed AI tools with prompts, raw data and my own problem framing to build a 9-module interactive dashboard (HTML/JavaScript) with PCA on 60 stores (8 metrics to 2, 83.7% variance, outlier store S29), a rule-based Q&amp;A assistant for project doubts, and a template-based customer call-script generator.</li>
+</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- Floating Tooltip -->
+<div class="tip-bubble" id="globalTooltip"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
