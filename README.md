@@ -46,7 +46,7 @@ flowchart TD
 ## 🚀 Key Technical Highlights & Business Impact
 
 ### 1. P&L-Calibrated Decision Thresholding
-- **The Core Business Problem:** In prepaid telecommunications, 9.2% of subscribers quietly churn monthly without lodging tickets, risking **₹15.4 Lakh in annual customer margin** across 12,000 subscribers.
+- **The Core Business Problem:** In prepaid telecommunications, 9.2% of subscribers quietly churn without lodging tickets, risking **₹15.4 Lakh in annual customer margin** across 12,000 subscribers.
 - **The Solution:** Rather than relying on standard 0.50 software defaults, RETENTIX AI solves the exact economic inflection point:
   $$\text{Breakeven Cut-off: } P(\text{churn}) = \frac{\text{Call Cost}}{\text{Save Rate} \times \text{Salvage Margin}} = \frac{₹90}{0.35 \times ₹1,400} = 0.184$$
 - **Outcome:** Operating at **$t = 0.16$ delivers ₹17,878 in net margin per 1,000 subscribers** (+58% over the 0.50 baseline) and captures **70.1% of all leavers** (232 of 331).
