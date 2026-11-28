@@ -149,18 +149,39 @@
     const topRibbonProfit = getEl('topRibbonProfit');
     if (topRibbonProfit) topRibbonProfit.innerHTML = (profitPer1000 >= 0 ? '₹' : '-₹') + fmtIn(Math.abs(profitPer1000)) + ' <span class="tag tag-good">/1k Subs</span>';
 
+    // Update preset buttons state
+    const b16 = getEl('btnThr16');
+    const b18 = getEl('btnThr18');
+    const b50 = getEl('btnThr50');
+    if (b16) b16.className = Math.abs(t - 0.16) < 0.005 ? 'btn-primary' : '';
+    if (b18) b18.className = Math.abs(t - 0.18) < 0.005 ? 'btn-primary' : '';
+    if (b50) b50.className = Math.abs(t - 0.50) < 0.005 ? 'btn-primary' : '';
+
+    // Update scale markers active highlight
+    const tk16 = getEl('tick-16');
+    const tk50 = getEl('tick-50');
+    const tk90 = getEl('tick-90');
+    if (tk16) tk16.classList.toggle('active', Math.abs(t - 0.16) < 0.005);
+    if (tk50) tk50.classList.toggle('active', Math.abs(t - 0.50) < 0.005);
+    if (tk90) tk90.classList.toggle('active', Math.abs(t - 0.90) < 0.005);
+
     // Insight callout text
     let insightHtml = '';
-    if (Math.abs(t - 0.16) < 0.015) {
+    if (Math.abs(t - 0.16) < 0.005) {
       insightHtml = '<strong>✨ Maximum Economic Profit State (t = 0.16):</strong> At this cut-off, the desk contacts ' + fmtIn(totalCalled) + ' subscribers (' + callsPer1000 + ' per 1k) and captures <strong>' + fmtPct(rec) + '</strong> of all actual leavers. Net profit is optimized at <strong>₹' + fmtIn(Math.round(profitPer1000)) + ' / 1,000 subscribers</strong>.';
-    } else if (Math.abs(t - 0.50) < 0.02) {
+    } else if (Math.abs(t - 0.18) < 0.005) {
+      insightHtml = '<strong>⚖️ Theoretical Breakeven Cut-off (t = 0.184 ≈ 0.18):</strong> Derived from Marginal Cost = Marginal Gain (₹90 / (0.35 × ₹1,400) = 0.184). Contacts ' + fmtIn(totalCalled) + ' subscribers (' + callsPer1000 + ' per 1k) and captures <strong>' + fmtPct(rec) + '</strong> of leavers, delivering <strong>₹' + fmtIn(Math.round(profitPer1000)) + ' / 1,000 subscribers</strong> (within ₹97 of empirical max).';
+    } else if (Math.abs(t - 0.50) < 0.005) {
       insightHtml = '<strong>⚠️ The Generic Software Default (t = 0.50):</strong> High accuracy (92.6%), but captures only ' + tp + ' of ' + totalLeavers + ' leavers (' + fmtPct(rec) + ' recall). You are letting ' + fn + ' customers walk out silently and leaving <strong>₹6,547 per 1,000 subscribers</strong> on the table!';
     } else if (t < 0.10) {
       insightHtml = '<strong>🚨 Overly Aggressive Calling (t = ' + t.toFixed(2) + '):</strong> High recall (' + fmtPct(rec) + '), but precision has collapsed to ' + fmtPct(prec) + '. The desk is overwhelmed with ' + fmtIn(totalCalled) + ' calls, paying ₹90 per call on customers who had no intention of churning.';
+    } else if (t > 0.80) {
+      insightHtml = '<strong>🛡️ Overly Conservative Calling (t = ' + t.toFixed(2) + '):</strong> High precision (' + fmtPct(prec) + '), but recall is down to ' + fmtPct(rec) + '. You are only contacting ' + tp + ' of ' + totalLeavers + ' leavers, letting revenue slip away.';
     } else {
       insightHtml = '<strong>Custom Threshold (t = ' + t.toFixed(2) + '):</strong> Capturing ' + tp + ' leavers with ' + fp + ' wasted calls. Net retained profit: <strong>₹' + fmtIn(Math.round(profitPer1000)) + ' / 1,000 subscribers</strong>.';
     }
-    getEl('cmInsight').innerHTML = insightHtml;
+    const cmEl = getEl('cmInsight');
+    if (cmEl) cmEl.innerHTML = insightHtml;
   }
 
   // ==========================================================================

@@ -267,18 +267,33 @@
               <span style="font-size: 20px; font-weight: 700; color: var(--cyan); font-variant-numeric: tabular-nums;" id="currentThrDisplay">0.16</span>
             </div>
           </div>
-          <input type="range" id="thrSlider" min="2" max="90" value="16" step="1" oninput="handleThresholdChange(this.value)">
-          <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); margin-top: 4px;">
-            <span>0.02 (Aggressive: Call Almost Everyone)</span>
-            <span>0.16 (Profit Maximizer)</span>
-            <span>0.18 (Breakeven)</span>
-            <span>0.50 (Default Classifier)</span>
-            <span>0.90 (Conservative: Rare Calls)</span>
+          <input type="range" id="thrSlider" min="0" max="100" value="16" step="1" oninput="handleThresholdChange(this.value)">
+          <div class="thr-scale">
+            <div class="thr-marker edge-left" onclick="setThresholdVal(0)" title="Click to set threshold = 0.00">
+              0.00
+              <span class="thr-sub">Call All</span>
+            </div>
+            <div class="thr-marker active" id="tick-16" style="left: 16%;" onclick="setThresholdVal(16)" title="Click to set threshold = 0.16">
+              ▲ 0.16
+              <span class="thr-sub" style="color: var(--emerald); font-weight: 600;">★ Max Profit</span>
+            </div>
+            <div class="thr-marker" id="tick-50" style="left: 50%;" onclick="setThresholdVal(50)" title="Click to set threshold = 0.50">
+              ▲ 0.50
+              <span class="thr-sub">Default</span>
+            </div>
+            <div class="thr-marker" id="tick-90" style="left: 90%;" onclick="setThresholdVal(90)" title="Click to set threshold = 0.90">
+              ▲ 0.90
+              <span class="thr-sub">Rare Calls</span>
+            </div>
+            <div class="thr-marker edge-right" onclick="setThresholdVal(100)" title="Click to set threshold = 1.00">
+              1.00
+              <span class="thr-sub">Call None</span>
+            </div>
           </div>
           <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
-            <button onclick="setThresholdVal(16)" class="btn-primary">Set to Maximum Profit Line (0.16)</button>
-            <button onclick="setThresholdVal(18)">Set to Breakeven Cut-off (0.18)</button>
-            <button onclick="setThresholdVal(50)">Set to Standard Default (0.50)</button>
+            <button id="btnThr16" onclick="setThresholdVal(16)" class="btn-primary">Set to Maximum Profit Line (0.16)</button>
+            <button id="btnThr18" onclick="setThresholdVal(18)">Set to Breakeven Cut-off (0.18)</button>
+            <button id="btnThr50" onclick="setThresholdVal(50)">Set to Standard Default (0.50)</button>
           </div>
         </div>
 
