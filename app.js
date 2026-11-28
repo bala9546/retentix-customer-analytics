@@ -285,43 +285,43 @@
 
     // Grid lines
     [1000, 2500, 4000].forEach(val => {
-      s.appendChild(createSvg('line', { x1: px(val), y1: T, x2: px(val), y2: H - B, stroke: '#334155', 'stroke-dasharray': '3,3' }));
-      s.appendChild(createSvg('line', { x1: L, y1: py(val), x2: W - R, y2: py(val), stroke: '#334155', 'stroke-dasharray': '3,3' }));
+      s.appendChild(createSvg('line', { x1: px(val), y1: T, x2: px(val), y2: H - B, stroke: 'var(--border-rule)', 'stroke-dasharray': '3,3' }));
+      s.appendChild(createSvg('line', { x1: L, y1: py(val), x2: W - R, y2: py(val), stroke: 'var(--border-rule)', 'stroke-dasharray': '3,3' }));
     });
 
     // Axes
-    s.appendChild(createSvg('line', { x1: L, y1: H - B, x2: W - R, y2: H - B, stroke: '#64748B' }));
-    s.appendChild(createSvg('line', { x1: L, y1: T, x2: L, y2: H - B, stroke: '#64748B' }));
+    s.appendChild(createSvg('line', { x1: L, y1: H - B, x2: W - R, y2: H - B, stroke: 'var(--text-dim)' }));
+    s.appendChild(createSvg('line', { x1: L, y1: T, x2: L, y2: H - B, stroke: 'var(--text-dim)' }));
 
     // Parity line (y = x)
-    s.appendChild(createSvg('line', { x1: px(0), y1: py(0), x2: px(MX), y2: py(MX), stroke: '#EF4444', 'stroke-width': '1.8' }));
+    s.appendChild(createSvg('line', { x1: px(0), y1: py(0), x2: px(MX), y2: py(MX), stroke: 'var(--crimson)', 'stroke-width': '1.8' }));
 
     // Scatter points (sample ~400 for performance and clarity)
     const step = Math.ceil(keep.length / 450);
     for (let j = 0; j < keep.length; j += step) {
       const i = keep[j];
       const cx = px(act[i]), cy = py(pr[i]);
-      const dot = createSvg('circle', { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 2.5, fill: '#06B6D4', opacity: 0.45 });
+      const dot = createSvg('circle', { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 2.5, fill: 'var(--cyan)', opacity: 0.45 });
       dot.addEventListener('mousemove', e => showTip(e, '<strong>Subscriber #' + (i + 1) + '</strong><br>Actual: ' + fmtRs(act[i]) + '<br>Forecast: ' + fmtRs(pr[i]) + '<br>Miss: ' + fmtRs(pr[i] - act[i])));
       dot.addEventListener('mouseleave', hideTip);
       s.appendChild(dot);
     }
 
     // Axis labels
-    const tX = createSvg('text', { x: (W + L) / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': '11', fill: '#94A3B8' });
+    const tX = createSvg('text', { x: (W + L) / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': '11', fill: 'var(--text-muted)' });
     tX.textContent = 'Actual 90-Day Recharge Spend (₹)';
     s.appendChild(tX);
 
-    const tY = createSvg('text', { transform: 'translate(14,' + ((H - B + T) / 2) + ') rotate(-90)', 'text-anchor': 'middle', 'font-size': '11', fill: '#94A3B8' });
+    const tY = createSvg('text', { transform: 'translate(14,' + ((H - B + T) / 2) + ') rotate(-90)', 'text-anchor': 'middle', 'font-size': '11', fill: 'var(--text-muted)' });
     tY.textContent = 'Predicted Spend (₹)';
     s.appendChild(tY);
 
     [0, 2500, 5000].forEach(t => {
-      const tx = createSvg('text', { x: px(t), y: H - B + 16, 'text-anchor': 'middle', 'font-size': '10', fill: '#64748B' });
+      const tx = createSvg('text', { x: px(t), y: H - B + 16, 'text-anchor': 'middle', 'font-size': '10', fill: 'var(--text-dim)' });
       tx.textContent = '₹' + t;
       s.appendChild(tx);
 
-      const ty = createSvg('text', { x: L - 6, y: py(t) + 3, 'text-anchor': 'end', 'font-size': '10', fill: '#64748B' });
+      const ty = createSvg('text', { x: L - 6, y: py(t) + 3, 'text-anchor': 'end', 'font-size': '10', fill: 'var(--text-dim)' });
       ty.textContent = '₹' + t;
       s.appendChild(ty);
     });
@@ -629,14 +629,14 @@
     const s = createSvg('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', height: '100%' });
 
     // Center axes
-    s.appendChild(createSvg('line', { x1: pad, y1: scY(0), x2: W - pad, y2: scY(0), stroke: '#334155' }));
-    s.appendChild(createSvg('line', { x1: scX(0), y1: pad, x2: scX(0), y2: H - pad, stroke: '#334155' }));
+    s.appendChild(createSvg('line', { x1: pad, y1: scY(0), x2: W - pad, y2: scY(0), stroke: 'var(--border-rule)' }));
+    s.appendChild(createSvg('line', { x1: scX(0), y1: pad, x2: scX(0), y2: H - pad, stroke: 'var(--border-rule)' }));
 
     // Projection line
     const lx = Math.cos(th) * lim * 1.3, ly = Math.sin(th) * lim * 1.3;
     s.appendChild(createSvg('line', {
       x1: scX(-lx), y1: scY(-ly), x2: scX(lx), y2: scY(ly),
-      stroke: '#EF4444', 'stroke-width': 2.4
+      stroke: 'var(--crimson)', 'stroke-width': 2.4
     }));
 
     const pts = getPairPoints();
@@ -649,7 +649,7 @@
         s.appendChild(createSvg('line', {
           x1: scX(q.x), y1: scY(q.y),
           x2: scX(t * Math.cos(th)), y2: scY(t * Math.sin(th)),
-          stroke: '#F59E0B', 'stroke-width': 1, opacity: 0.4
+          stroke: 'var(--amber)', 'stroke-width': 1, opacity: 0.4
         }));
       });
     }
@@ -658,11 +658,11 @@
     pts.forEach(q => {
       const t = q.x * Math.cos(th) + q.y * Math.sin(th);
       s.appendChild(createSvg('circle', {
-        cx: scX(t * Math.cos(th)), cy: scY(t * Math.sin(th)), r: 2.8, fill: '#EF4444', opacity: 0.75
+        cx: scX(t * Math.cos(th)), cy: scY(t * Math.sin(th)), r: 2.8, fill: 'var(--crimson)', opacity: 0.75
       }));
 
       const orig = createSvg('circle', {
-        cx: scX(q.x), cy: scY(q.y), r: 4.2, fill: '#06B6D4', opacity: 0.65
+        cx: scX(q.x), cy: scY(q.y), r: 4.2, fill: 'var(--cyan)', opacity: 0.65
       });
       const st = D.STORES[q.i];
       orig.addEventListener('mousemove', e => showTip(e, `<strong>Store ${st.id} (${st.fmtName})</strong><br>X: ${q.x.toFixed(2)}<br>Y: ${q.y.toFixed(2)}`));
@@ -672,11 +672,11 @@
 
     // Axis Labels
     const pair = PCA_PAIRS[state.pcaPairIndex];
-    const tx = createSvg('text', { x: W - pad, y: H - pad + 24, 'text-anchor': 'end', 'font-size': '11', fill: '#94A3B8' });
+    const tx = createSvg('text', { x: W - pad, y: H - pad + 24, 'text-anchor': 'end', 'font-size': '11', fill: 'var(--text-muted)' });
     tx.textContent = D.COLS[pair.a].name + ' (Std)';
     s.appendChild(tx);
 
-    const ty = createSvg('text', { x: pad, y: pad - 12, 'font-size': '11', fill: '#94A3B8' });
+    const ty = createSvg('text', { x: pad, y: pad - 12, 'font-size': '11', fill: 'var(--text-muted)' });
     ty.textContent = D.COLS[pair.b].name + ' (Std)';
     s.appendChild(ty);
 
@@ -684,8 +684,8 @@
   }
 
   function renderPcaLoadings() {
-    drawLoadBars(getEl('pcaLoadingsBar1'), D.PCA_STANDARDIZED.vectors[0], '#10B981');
-    drawLoadBars(getEl('pcaLoadingsBar2'), D.PCA_STANDARDIZED.vectors[1], '#F59E0B');
+    drawLoadBars(getEl('pcaLoadingsBar1'), D.PCA_STANDARDIZED.vectors[0], 'var(--emerald)');
+    drawLoadBars(getEl('pcaLoadingsBar2'), D.PCA_STANDARDIZED.vectors[1], 'var(--amber)');
   }
 
   function drawLoadBars(host, vec, col) {
@@ -695,22 +695,22 @@
     const W = 460, rowH = 28, H = cols.length * rowH + 16, mid = W * 0.52, half = W * 0.38;
 
     const s = createSvg('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%' });
-    s.appendChild(createSvg('line', { x1: mid, y1: 6, x2: mid, y2: H - 8, stroke: '#334155' }));
+    s.appendChild(createSvg('line', { x1: mid, y1: 6, x2: mid, y2: H - 8, stroke: 'var(--border-rule)' }));
 
     cols.forEach((c, j) => {
       const y = 8 + j * rowH, v = vec[j], w = Math.abs(v) * half;
-      const t = createSvg('text', { x: mid - half - 8, y: y + 14, 'font-size': '11.5', fill: '#CBD5E1' });
+      const t = createSvg('text', { x: mid - half - 8, y: y + 14, 'font-size': '11.5', fill: 'var(--text-muted)' });
       t.textContent = c.name;
       s.appendChild(t);
 
       s.appendChild(createSvg('rect', {
         x: v >= 0 ? mid : mid - w, y: y + 3, width: Math.max(w, 1), height: 14,
-        fill: v >= 0 ? col : '#EF4444', rx: 2
+        fill: v >= 0 ? col : 'var(--crimson)', rx: 2
       }));
 
       const num = createSvg('text', {
         x: v >= 0 ? mid + w + 5 : mid - w - 5, y: y + 14,
-        'font-size': '10.5', 'text-anchor': v >= 0 ? 'start' : 'end', fill: '#94A3B8'
+        'font-size': '10.5', 'text-anchor': v >= 0 ? 'start' : 'end', fill: 'var(--text-muted)'
       });
       num.textContent = (v >= 0 ? '+' : '') + v.toFixed(2);
       s.appendChild(num);
@@ -734,7 +734,7 @@
     const leg = getEl('biplotFormatLegend');
     if (leg && leg.innerHTML === '') {
       leg.innerHTML = D.FORMATS.map(f => `
-        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:#CBD5E1;">
+        <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-muted);">
           <span style="width:10px;height:10px;border-radius:50%;background:${f.col};"></span>
           <span><strong>${f.name}</strong> (${f.n} stores)</span>
         </div>
@@ -753,8 +753,8 @@
     const s = createSvg('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', height: '100%' });
 
     // Center axes
-    s.appendChild(createSvg('line', { x1: pad, y1: scY(0), x2: W - pad, y2: scY(0), stroke: '#334155' }));
-    s.appendChild(createSvg('line', { x1: scX(0), y1: pad, x2: scX(0), y2: H - pad, stroke: '#334155' }));
+    s.appendChild(createSvg('line', { x1: pad, y1: scY(0), x2: W - pad, y2: scY(0), stroke: 'var(--border-rule)' }));
+    s.appendChild(createSvg('line', { x1: scX(0), y1: pad, x2: scX(0), y2: H - pad, stroke: 'var(--border-rule)' }));
 
     // Vectors
     if (showArrows) {
@@ -764,11 +764,11 @@
 
         s.appendChild(createSvg('line', {
           x1: scX(0), y1: scY(0), x2: scX(ax), y2: scY(ay),
-          stroke: '#94A3B8', 'stroke-width': 1.2, opacity: 0.65
+          stroke: 'var(--text-muted)', 'stroke-width': 1.2, opacity: 0.65
         }));
 
         const t = createSvg('text', {
-          x: scX(ax * 1.08), y: scY(ay * 1.08), 'font-size': '10', fill: '#94A3B8',
+          x: scX(ax * 1.08), y: scY(ay * 1.08), 'font-size': '10', fill: 'var(--text-muted)',
           'text-anchor': ax >= 0 ? 'start' : 'end'
         });
         t.textContent = c.name;
@@ -786,7 +786,7 @@
         r: st.isAnomaly ? 7 : 5,
         fill: fmtColor,
         opacity: 0.85,
-        stroke: st.isAnomaly ? '#F59E0B' : '#fff',
+        stroke: st.isAnomaly ? 'var(--amber)' : 'var(--bg-card)',
         'stroke-width': st.isAnomaly ? 2.5 : 1
       });
 
@@ -804,7 +804,7 @@
 
       if (showLabels || st.isAnomaly) {
         const lbl = createSvg('text', {
-          x: cx + 7, y: cy - 5, 'font-size': '9.5', fill: st.isAnomaly ? '#F59E0B' : '#CBD5E1',
+          x: cx + 7, y: cy - 5, 'font-size': '9.5', fill: st.isAnomaly ? 'var(--amber)' : 'var(--text-muted)',
           'font-weight': st.isAnomaly ? 'bold' : 'normal'
         });
         lbl.textContent = st.id + (st.isAnomaly ? ' (Anomaly!)' : '');
@@ -813,11 +813,11 @@
     });
 
     // Outer Axis Titles
-    const tX = createSvg('text', { x: W - pad, y: H - pad + 26, 'text-anchor': 'end', 'font-size': '11', fill: '#10B981', 'font-weight': '600' });
+    const tX = createSvg('text', { x: W - pad, y: H - pad + 26, 'text-anchor': 'end', 'font-size': '11', fill: 'var(--emerald)', 'font-weight': '600' });
     tX.textContent = 'PC1: Store Scale & Physical Capacity →';
     s.appendChild(tX);
 
-    const tY = createSvg('text', { x: pad, y: pad - 14, 'font-size': '11', fill: '#F59E0B', 'font-weight': '600' });
+    const tY = createSvg('text', { x: pad, y: pad - 14, 'font-size': '11', fill: 'var(--amber)', 'font-weight': '600' });
     tY.textContent = '↑ PC2: Catchment Affluence & Wallet Share';
     s.appendChild(tY);
 
@@ -879,20 +879,20 @@
 
     let cum = 0;
     const pts = [];
-    s.appendChild(createSvg('line', { x1: pad, y1: H - pad, x2: W - pad, y2: H - pad, stroke: '#334155' }));
+    s.appendChild(createSvg('line', { x1: pad, y1: H - pad, x2: W - pad, y2: H - pad, stroke: 'var(--border-rule)' }));
 
     shares.forEach((sh, i) => {
       const h = sh * (H - 2 * pad);
       s.appendChild(createSvg('rect', {
         x: pad + i * bw + 4, y: H - pad - h, width: bw - 8, height: Math.max(h, 2),
-        fill: i < k ? 'var(--cyan)' : '#334155', rx: 2
+        fill: i < k ? 'var(--cyan)' : 'var(--border-rule)', rx: 2
       }));
 
-      const t = createSvg('text', { x: pad + i * bw + bw / 2, y: H - pad + 15, 'font-size': '10', 'text-anchor': 'middle', fill: '#94A3B8' });
+      const t = createSvg('text', { x: pad + i * bw + bw / 2, y: H - pad + 15, 'font-size': '10', 'text-anchor': 'middle', fill: 'var(--text-muted)' });
       t.textContent = 'PC' + (i + 1);
       s.appendChild(t);
 
-      const p = createSvg('text', { x: pad + i * bw + bw / 2, y: H - pad - h - 5, 'font-size': '9.5', 'text-anchor': 'middle', fill: '#fff' });
+      const p = createSvg('text', { x: pad + i * bw + bw / 2, y: H - pad - h - 5, 'font-size': '9.5', 'text-anchor': 'middle', fill: 'var(--text-main)' });
       p.textContent = (sh * 100).toFixed(0) + '%';
       s.appendChild(p);
 
@@ -903,9 +903,9 @@
     // Cumulative line
     s.appendChild(createSvg('polyline', {
       points: pts.map(p => p.join(',')).join(' '),
-      fill: 'none', stroke: '#F59E0B', 'stroke-width': 2
+      fill: 'none', stroke: 'var(--amber)', 'stroke-width': 2
     }));
-    pts.forEach(p => s.appendChild(createSvg('circle', { cx: p[0], cy: p[1], r: 3, fill: '#F59E0B' })));
+    pts.forEach(p => s.appendChild(createSvg('circle', { cx: p[0], cy: p[1], r: 3, fill: 'var(--amber)' })));
 
     host.appendChild(s);
   }
@@ -951,7 +951,7 @@
     // Snapshot card
     getEl('customerProfileCard').innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-        <span style="font-size:16px;font-weight:700;color:#fff;">${cust.name}</span>
+        <span style="font-size:16px;font-weight:700;color:var(--text-main);">${cust.name}</span>
         <span class="badge ${cust.churnProb >= 0.16 ? 'badge-red' : 'badge-green'}">${cust.status}</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;font-size:12.5px;">
